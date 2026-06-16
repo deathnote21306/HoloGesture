@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>HoloGesture</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+  <main id="app">
+    <video id="webcam" autoplay playsinline muted></video>
+    <div id="effect-window" aria-hidden="true"></div>
+    <canvas id="three-canvas"></canvas>
+
+    <section id="hud">
+      <h1>HoloGesture</h1>
+      <p id="status">Loading hand tracker...</p>
+      <button id="clear-btn">Clear</button>
+      <button id="undo-btn">Undo Stroke</button>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

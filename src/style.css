@@ -1,0 +1,229 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #050505;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+#webcam,
+#effect-window,
+#three-canvas {
+  position: absolute;
+}
+
+#webcam,
+#three-canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#webcam {
+  z-index: 1;
+}
+
+#effect-window {
+  z-index: 2;
+}
+
+#three-canvas {
+  z-index: 3;
+}
+
+#webcam {
+  object-fit: contain;
+  transform: scaleX(-1);
+  background: black;
+}
+
+#three-canvas {
+  pointer-events: none;
+}
+
+#effect-window {
+  display: none;
+  pointer-events: none;
+  overflow: hidden;
+  border: 1px solid rgba(180, 255, 205, 0.72);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(120, 255, 120, 0.2), transparent 58%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 90, 0.18) 0,
+      rgba(0, 255, 90, 0.18) 1px,
+      rgba(0, 0, 0, 0.12) 2px,
+      rgba(0, 0, 0, 0.12) 4px
+    );
+  backdrop-filter: invert(1) hue-rotate(112deg) saturate(5) contrast(1.9) brightness(0.88);
+  box-shadow:
+    inset 0 0 34px rgba(0, 255, 95, 0.32),
+    0 0 22px rgba(0, 255, 95, 0.28);
+  mix-blend-mode: screen;
+}
+
+#effect-window.effect-0 {
+  border-color: rgba(180, 255, 205, 0.72);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(120, 255, 120, 0.2), transparent 58%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 90, 0.18) 0,
+      rgba(0, 255, 90, 0.18) 1px,
+      rgba(0, 0, 0, 0.12) 2px,
+      rgba(0, 0, 0, 0.12) 4px
+    );
+  backdrop-filter: invert(1) hue-rotate(112deg) saturate(5) contrast(1.9) brightness(0.88);
+  mix-blend-mode: screen;
+}
+
+#effect-window.effect-1 {
+  border-color: rgba(255, 245, 150, 0.78);
+  background:
+    radial-gradient(circle at 30% 45%, rgba(255, 0, 120, 0.34), transparent 44%),
+    radial-gradient(circle at 70% 55%, rgba(255, 230, 0, 0.3), transparent 46%);
+  backdrop-filter: invert(1) sepia(1) saturate(7) contrast(2.1) brightness(0.95);
+  mix-blend-mode: hard-light;
+}
+
+#effect-window.effect-2 {
+  border-color: rgba(255, 70, 105, 0.82);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 0, 60, 0.28) 0,
+      rgba(255, 0, 60, 0.28) 3px,
+      rgba(0, 0, 0, 0.2) 5px,
+      transparent 11px
+    );
+  backdrop-filter: invert(0.85) hue-rotate(288deg) saturate(6) contrast(2.5);
+  mix-blend-mode: difference;
+}
+
+#effect-window.effect-3 {
+  border-color: rgba(100, 245, 255, 0.82);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.24), transparent 48%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 255, 255, 0.16) 0,
+      rgba(0, 255, 255, 0.16) 2px,
+      transparent 8px
+    );
+  backdrop-filter: grayscale(1) invert(1) hue-rotate(172deg) saturate(4) contrast(2.2);
+  mix-blend-mode: screen;
+}
+
+#effect-window.effect-4 {
+  border-color: rgba(255, 255, 255, 0.86);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.18) 0,
+      rgba(255, 255, 255, 0.18) 1px,
+      rgba(0, 0, 0, 0.18) 3px,
+      transparent 6px
+    );
+  backdrop-filter: grayscale(1) contrast(4) brightness(0.75);
+  mix-blend-mode: difference;
+}
+
+#effect-window.effect-5 {
+  border-color: rgba(170, 255, 0, 0.82);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(170, 255, 0, 0.28), transparent 52%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(70, 255, 0, 0.17) 0,
+      rgba(70, 255, 0, 0.17) 4px,
+      transparent 10px
+    );
+  backdrop-filter: hue-rotate(82deg) saturate(8) contrast(2.3) brightness(0.72);
+  mix-blend-mode: color-dodge;
+}
+
+#effect-window.effect-6 {
+  border-color: rgba(210, 125, 255, 0.82);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(160, 0, 255, 0.28), transparent 54%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 0, 255, 0.14) 0,
+      rgba(120, 0, 255, 0.14) 2px,
+      rgba(255, 255, 255, 0.08) 4px,
+      transparent 9px
+    );
+  backdrop-filter: invert(1) hue-rotate(238deg) saturate(7) contrast(1.8) brightness(0.84);
+  mix-blend-mode: lighten;
+}
+
+#effect-window::before,
+#effect-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#effect-window::before {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 0, 120, 0.18) 0,
+      rgba(255, 0, 120, 0.18) 2px,
+      rgba(0, 255, 220, 0.12) 4px,
+      transparent 8px
+    );
+  opacity: 0.32;
+  transform: translateX(var(--glitch-shift, 0px));
+}
+
+#effect-window::after {
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.72);
+  background:
+    linear-gradient(transparent 47%, rgba(255, 255, 255, 0.4) 50%, transparent 53%),
+    linear-gradient(90deg, transparent 47%, rgba(255, 255, 255, 0.35) 50%, transparent 53%);
+  opacity: 0.5;
+}
+
+#hud {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  left: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  color: white;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  max-width: 360px;
+}
+
+#hud h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+#hud p {
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-right: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
